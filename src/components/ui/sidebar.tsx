@@ -179,8 +179,54 @@ function Sidebar({
     )
   }
 
+  // if (isMobile) {
+  //   return (
+  //     <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+  //       <SheetContent
+  //         dir={dir}
+  //         data-sidebar="sidebar"
+  //         data-slot="sidebar"
+  //         data-mobile="true"
+  //         className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+  //         style={
+  //           {
+  //             "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+  //           } as React.CSSProperties
+  //         }
+  //         side={side}
+  //       >
+  //         <SheetHeader className="sr-only">
+  //           <SheetTitle>Sidebar</SheetTitle>
+  //           <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+  //         </SheetHeader>
+  //         <div className="flex h-full w-full flex-col">{children}</div>
+  //       </SheetContent>
+  //     </Sheet>
+  //   )
+  // }
+
   if (isMobile) {
-    return (
+  return (
+    <>
+      {/* Persistent icon rail — always visible on small screens */}
+      <div
+        className="group peer fixed inset-y-0 z-10 flex text-sidebar-foreground md:hidden"
+        data-state="collapsed"
+        data-collapsible="icon"
+        data-variant={variant}
+        data-side={side}
+        data-slot="sidebar"
+      >
+        <div
+          data-sidebar="sidebar"
+          data-slot="sidebar-inner"
+          className="flex h-svh w-(--sidebar-width-icon) flex-col border-sidebar-border bg-sidebar data-[side=left]:border-r data-[side=right]:border-l"
+          data-side={side}
+        >
+          {children}
+        </div>
+      </div>
+
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
           dir={dir}
@@ -202,8 +248,9 @@ function Sidebar({
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
-    )
-  }
+    </>
+  )
+}
 
   return (
     <div
@@ -302,12 +349,26 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   )
 }
 
+// function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+//   return (
+//     <main
+//       data-slot="sidebar-inset"
+//       className={cn(
+//         "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+//         className
+//       )}
+//       {...props}
+//     />
+//   )
+// }
 function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "relative flex w-full flex-1 flex-col bg-background",
+        "ms-(--sidebar-width-icon) md:ms-0", // room for mobile icon rail
+        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -334,7 +395,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn("flex flex-col gap-2 p-2", className)}
+      className={cn("flex flex-col  gap-2 p-2 lg:p-8", className)}
       {...props}
     />
   )

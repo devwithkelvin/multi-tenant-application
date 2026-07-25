@@ -10,8 +10,8 @@ export default function ProductCard({ data }: ProductCardProps) {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {data.map((prod) => (
+        <Link  key={prod.productId} href={`/market/${prod.productId}`}>       
         <div
-          key={prod.productId}
           className="group relative cursor-pointer flex flex-col overflow-hidden rounded-xs border bg-card text-card-foreground shadow-xs transition-all duration-200 hover:scale-101 hover:shadow-md"
         >
           {/* Image Container */}
@@ -38,7 +38,7 @@ export default function ProductCard({ data }: ProductCardProps) {
                   KSh {prod.price.toLocaleString("en-KE", { minimumFractionDigits: 2 })}
                 </p>
               </div>
-              <Link href={`/market/${prod.productId}`}>
+              {/* <Link href={`/market/${prod.productId}`}>
                 <Button
                   size="sm"
                   disabled={!prod.instock}
@@ -47,10 +47,11 @@ export default function ProductCard({ data }: ProductCardProps) {
                   <span>                View Product
                   </span>                <ArrowRight></ArrowRight>
                 </Button>
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>
+        </Link>
       ))}
     </div>
   )

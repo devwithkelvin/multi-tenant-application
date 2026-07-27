@@ -21,6 +21,7 @@ import {
   Heart,
   ShieldCheckIcon
 } from "lucide-react"
+import { useCart } from "@/context/cartContext"
 
 interface ProductIdPageProps {
   productId: string | number
@@ -82,9 +83,10 @@ export default function ProductIdPage({ productId }: ProductIdPageProps) {
     ? String(product.status).toLowerCase() === "in stock" || String(product.status).toLowerCase() === "active"
     : true
 //adding to cart function
-const addToCart=(productname:string)=>{
-  toast.success(productname+" added to cart succesfully")
-}
+// const addToCart=(productname:string)=>{
+//   toast.success(productname+" added to cart succesfully")
+// }
+const{addToCart}=useCart()
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -161,7 +163,7 @@ const addToCart=(productname:string)=>{
           <div className="space-y-4 pt-4 border-t border-gray-100 dark:border-gray-800">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <Button
-              onClick={()=>addToCart(product.name)}
+              onClick={()=>addToCart(product)}
                 className="w-full bg-[#0E7B24] hover:bg-[#28993e] text-white font-semibold py-6  rounded-xs flex items-center justify-center gap-2 shadow-sm shadow-[#30B54A]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ShoppingCart className="w-5 h-5" />

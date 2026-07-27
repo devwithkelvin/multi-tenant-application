@@ -3,45 +3,52 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
-  typescript:{
-      ignoreBuildErrors:true
+  typescript: {
+    ignoreBuildErrors: true,
   },
 
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [
-      
       {
-        protocol: 'https',
-        hostname: '**.google.com',
+        protocol: "https",
+        hostname: "images.unsplash.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.youtube.com',
+        protocol: "https",
+        hostname: "plus.unsplash.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.gstatic.com',
+        protocol: "https",
+        hostname: "**.google.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.googleusercontent.com',
+        protocol: "https",
+        hostname: "**.youtube.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.pixabay.com',
+        protocol: "https",
+        hostname: "**.gstatic.com",
       },
       {
-        protocol: 'https',
-        hostname: 'utfs.io',
+        protocol: "https",
+        hostname: "**.googleusercontent.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.ufs.sh',
+        protocol: "https",
+        hostname: "**.pixabay.com",
       },
       {
-        protocol: 'https',
-        hostname: '**.dicebear.com',
+        protocol: "https",
+        hostname: "utfs.io",
+      },
+      {
+        protocol: "https",
+        hostname: "**.ufs.sh",
+      },
+      {
+        protocol: "https",
+        hostname: "**.dicebear.com",
       },
     ],
   },

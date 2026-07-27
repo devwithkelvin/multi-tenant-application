@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {Roboto}from "next/font/google"
 import { ThemeProvider } from "@/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { CartProvider } from "@/context/cartContext";
 import "./globals.css";
 
 
@@ -30,6 +31,7 @@ export default function RootLayout({
     suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
+        <CartProvider>
          <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -39,6 +41,7 @@ export default function RootLayout({
             {children}
           </ThemeProvider>
           <Toaster richColors></Toaster>
+        </CartProvider>
         </body>
     </html>
   );

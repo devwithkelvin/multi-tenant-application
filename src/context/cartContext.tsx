@@ -1,8 +1,7 @@
-
-//for maintaining the addtocart, cart sub totals for maintainbility
 "use client"
+
 import { toast } from "sonner"
-import React, { createContext, useContext, useState, useEffect } from "react"
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react"
 import { Product } from "@/types/mainTypes"
 
 export interface CartItem {
@@ -22,56 +21,83 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined)
 
+// Helper function to handle inconsistent product ID keys smoothly
+const getProductId = (product: any): string => {
+  return String(product?.id || product?.productId || product?._id || "")
+}
+
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([])
+  const [isLoaded, setIsLoaded] = useState(false)
 
-  // Load cart from LocalStorage on mount
+  // 1. Load cart from LocalStorage safely on mount
   useEffect(() => {
-    const savedCart = localStorage.getItem("uzabuy_cart")
-    if (savedCart) {
-      try {
+    try {
+      const savedCart = localStorage.getItem("uzabuy_cart")
+      if (savedCart) {
         setCart(JSON.parse(savedCart))
-      } catch (error) {
-        console.error("Failed to parse cart memory:", error)
       }
+    } catch (error) {
+      console.error("Failed to parse cart memory:", error)
+    } finally {
+      setIsLoaded(true)
     }
   }, [])
 
-  // Sync cart state to LocalStorage on updates
+  // 2. Sync cart to LocalStorage only AFTER initial load completes
   useEffect(() => {
-    localStorage.setItem("uzabuy_cart", JSON.stringify(cart))
-  }, [cart])
+    if (isLoaded) {
+      localStorage.setItem("uzabuy_cart", JSON.stringify(cart))
+    }
+  }, [cart, isLoaded])
 
-  // Global Function: Add item or increment existing quantity
-  const addToCart = (product: Product, quantity: number = 1) => {
+  // 3. Immutably Add to Cart
+  const addToCart = useCallback((product: Product, quantity: number = 1) => {
+    const targetId = getProductId(product)
+    
+    if (!targetId) {
+      toast.error("Unable to add product: Missing valid product identifier.")
+      return
+    }
+
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
-        (item) => String(item.product.productId) === String(product.productId)
+        (item) => getProductId(item.product) === targetId
       )
 
       if (existingIndex > -1) {
+        // Create new array & new item object to preserve immutability
         const updated = [...prevCart]
-        updated[existingIndex].quantity += quantity
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + quantity,
+        }
         return updated
       }
-toast.success(product.name+" added to cart successfully")
+
       return [...prevCart, { product, quantity }]
     })
-  }
 
-  // Global Function: Remove specific item
-  const removeFromCart = (productId: string | number) => {
+    // Trigger notification outside the functional state setter
+    toast.success(`${product.name || "Product"} added to cart`)
+  }, [])
+
+  // 4. Immutably Remove Item
+  const removeFromCart = useCallback((productId: string | number) => {
+    const targetId = String(productId)
     setCart((prevCart) =>
-      prevCart.filter((item) => String(item.product.productId) !== String(productId))
+      prevCart.filter((item) => getProductId(item.product) !== targetId)
     )
-  }
+    toast.info("Item removed from cart")
+  }, [])
 
-  // Global Function: Increment / Decrement quantity
-  const updateQuantity = (productId: string | number, delta: number) => {
+  // 5. Update Quantity (With zero clamp protection)
+  const updateQuantity = useCallback((productId: string | number, delta: number) => {
+    const targetId = String(productId)
     setCart((prevCart) =>
       prevCart
         .map((item) => {
-          if (String(item.product.productId) === String(productId)) {
+          if (getProductId(item.product) === targetId) {
             const newQty = item.quantity + delta
             return newQty > 0 ? { ...item, quantity: newQty } : null
           }
@@ -79,16 +105,26 @@ toast.success(product.name+" added to cart successfully")
         })
         .filter((item): item is CartItem => item !== null)
     )
-  }
+  }, [])
 
-  // Global Function: Clear whole cart
-  const clearCart = () => setCart([])
+  const clearCart = useCallback(() => {
+    setCart([])
+    toast.info("Cart cleared")
+  }, [])
 
-  // Derived Values: Total count & Subtotal calculation
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0)
-  const subtotal = cart.reduce(
-    (sum, item) => sum + Number(item.product.price || 0) * item.quantity,
-    0
+  // 6. Memoized Calculations (Avoids re-calculating on unrelated re-renders)
+  const totalItems = useMemo(
+    () => cart.reduce((sum, item) => sum + item.quantity, 0),
+    [cart]
+  )
+
+  const subtotal = useMemo(
+    () =>
+      cart.reduce(
+        (sum, item) => sum + Number(item.product.price || 0) * item.quantity,
+        0
+      ),
+    [cart]
   )
 
   return (
@@ -108,7 +144,6 @@ toast.success(product.name+" added to cart successfully")
   )
 }
 
-// Custom hook to consume cart anywhere in your app
 export function useCart() {
   const context = useContext(CartContext)
   if (!context) {
@@ -116,4 +151,3 @@ export function useCart() {
   }
   return context
 }
-//may or maynot work

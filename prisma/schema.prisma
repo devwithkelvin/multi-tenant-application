@@ -1,28 +1,221 @@
 
+// generator client {
+//   provider = "prisma-client-js"//may bring the error
+//   output   = "../src/generated/prisma"
+// }
+
+// datasource db {
+//   provider = "postgresql"
+// }
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
-
+//diff roles
+enum UserRole {
+  BUYER
+  SELLER
+  ADMIN
+}
 model User {
   id            String    @id
   name          String
   email         String
   emailVerified Boolean   @default(false)
   image         String?
+  role          UserRole  @default(BUYER)
+  phone         String?   @unique
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
 
+
+
   @@unique([email])
   @@map("user")
+
+  sellerProfile Seller?
+  purchases     Order[]        @relation("BuyerOrders")
+  transactions  Transaction[]  @relation("UserTransactions")
+  reviewsGiven  Review[]       @relation("BuyerReviews")
+}
+//seller
+model Seller {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  storeName      String    @unique
+  storeBio       String?
+  storeLogo      String?
+  location       String?
+  phoneNumber    String    // Contact phone for buyer inquiries / WhatsApp
+  verified       Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relationships
+  products       Product[]
+  receivedOrders OrderItem[]
 }
 
+enum ProductStatus {
+  AVAILABLE
+  SOLD
+  DRAFT
+  ARCHIVED
+}
+
+model Product {
+  id          String        @id @default(cuid())
+  title       String
+  description String
+  price       Float
+  currency    String        @default("KES")
+  category    String
+  condition   String        // e.g., "Brand New", "Like New", "Fair"
+  status      ProductStatus @default(AVAILABLE)
+
+  // Link to Seller Information
+  sellerId    String
+  seller      Seller        @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+
+  // Relationships
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  reviews     Review[]
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([sellerId])
+  @@index([category])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  url       String   // Remote image URL (e.g. Cloudinary/S3/Unsplash)
+  publicId  String?  // Storage reference
+  isPrimary Boolean  @default(false)
+
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+// ==========================================
+// ORDERS & TRANSACTION HISTORY MODELS
+// ==========================================
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  CANCELLED
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique @default(cuid()) // Human-readable order code
+  
+  // Buyer Link
+  buyerId         String
+  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+
+  totalAmount     Float
+  currency        String      @default("KES")
+  status          OrderStatus @default(PENDING)
+
+  // Relationships
+  items           OrderItem[]
+  transactions    Transaction[]
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([buyerId])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+
+  // Denormalized Seller reference so buyers can easily view who sold each item
+  sellerId    String
+  seller      Seller   @relation(fields: [sellerId], references: [id])
+
+  priceAtTime Float    // Snapshot price when purchased
+  quantity    Int      @default(1)
+
+  @@index([orderId])
+  @@index([productId])
+  @@index([sellerId])
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model Transaction {
+  id                 String        @id @default(cuid())
+  mpesaReceiptNumber String?       @unique // e.g. "SJK48912KL"
+  checkoutRequestId  String?       @unique // M-Pesa STK Push tracking key
+  
+  userId             String
+  user               User          @relation("UserTransactions", fields: [userId], references: [id])
+
+  orderId            String?
+  order              Order?        @relation(fields: [orderId], references: [id])
+
+  amount             Float
+  currency           String        @default("KES")
+  paymentMethod      String        @default("M-Pesa STK Push")
+  status             PaymentStatus @default(PENDING)
+  phoneNumber        String        // Phone number that paid
+
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([orderId])
+}
+
+// ==========================================
+// REVIEWS & RATINGS MODEL
+// ==========================================
+
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int      // 1 to 5 Stars
+  comment   String?
+  
+  buyerId   String
+  buyer     User     @relation("BuyerReviews", fields: [buyerId], references: [id])
+
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([buyerId])
+  @@index([productId])
+}
 model Session {
   id        String   @id
   expiresAt DateTime

@@ -1,9 +1,9 @@
 // "use client"
+
 // import * as React from "react"
 // import { logo } from "../../../public/images"
 // import Image from "next/image"
 // import { NavMain } from "@/components/pages/nav-main"
-// import { useCart } from "@/context/cartContext"
 // import { NavUser } from "@/components/pages/nav-user"
 // import {
 //   Sidebar,
@@ -75,12 +75,10 @@
 // }
 
 // export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-//   const{cart}=useCart()
-//   const totalItems=cart.length
 //   return (
 //     <Sidebar collapsible="icon" {...props}>
 //       <SidebarHeader>
-//         <Image src={logo} className="w-[80px]" alt="uza buy logo" />
+//         <Image src={logo} className="w-[80px]" alt="UzaBuy Logo" />
 //       </SidebarHeader>
 //       <SidebarContent>
 //         <NavMain items={data.navMain} />
@@ -169,13 +167,17 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({ className, ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar collapsible="icon" {...props}>
+    <Sidebar 
+      collapsible="icon" 
+      className={`sticky top-0 h-screen ${className || ""}`}
+      {...props}
+    >
       <SidebarHeader>
         <Image src={logo} className="w-[80px]" alt="UzaBuy Logo" />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="overflow-y-auto">
         <NavMain items={data.navMain} />
       </SidebarContent>
       <SidebarFooter>

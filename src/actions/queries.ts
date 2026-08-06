@@ -34,7 +34,6 @@ export async function GetAllProducts() {
             }
         }
 
-        // ✅ ADD `success: true` HERE
         return {
             success: true,
             status: 200,
@@ -76,7 +75,6 @@ export async function GetIndividualProduct(productId: string) {
             }
         }
 
-        // ✅ ADD `success: true` HERE
         return {
             success: true,
             data: product,

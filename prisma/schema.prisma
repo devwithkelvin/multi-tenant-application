@@ -71,7 +71,7 @@ enum ProductStatus {
   DRAFT
   ARCHIVED
 }
-
+//enable after adding adding sessions
 model Product {
   id          String        @id @default(cuid())
   title       String
@@ -97,6 +97,8 @@ model Product {
   @@index([sellerId])
   @@index([category])
 }
+
+
 
 model ProductImage {
   id        String   @id @default(cuid())

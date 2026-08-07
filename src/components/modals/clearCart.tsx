@@ -41,10 +41,6 @@ export default function ClearCartModal({ onClearCart, trigger }: ClearCartModalP
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      {/* 
-        If trigger is provided, render it. 
-        Otherwise style DialogTrigger directly so no extra <Button> is nested inside.
-      */}
       {trigger ? (
         <DialogTrigger>{trigger}</DialogTrigger>
       ) : (

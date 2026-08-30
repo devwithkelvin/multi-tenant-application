@@ -4,7 +4,7 @@ import prisma from "@/lib/prisma";
 import { error } from "console";
 import { headers } from "next/headers";
 import { success } from "zod";
-
+//queries for the users(buyers)
 export async function GetAllProducts() {
 try {
 // const session: any = await auth.api.getSession({

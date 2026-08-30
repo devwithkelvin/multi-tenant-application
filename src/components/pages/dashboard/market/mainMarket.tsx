@@ -1,5 +1,4 @@
-
-import ProductCard from "@/components/cards/productCard"
+import ProductCard from "@/components/cards/buyers/productCard"
 import SearchBar from "@/components/globals/searchComponent"
 import { GetAllProducts } from "@/actions/queries"
 

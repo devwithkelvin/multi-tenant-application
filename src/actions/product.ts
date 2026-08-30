@@ -1,8 +1,9 @@
 "use server"
-
+//all product related functions
 import prisma from "@/lib/prisma"
 import { ProductStatus } from "@/generated/prisma"
 import { revalidatePath } from "next/cache"
+import { success } from "zod"
 
 interface ProductImageInput {
   url: string
@@ -21,7 +22,7 @@ interface CreateProductInput {
 }
 
 // Listing a product
-export default async function createProductAction(data: CreateProductInput) {
+export async function createProductAction(data: CreateProductInput) {
   try {
     // 1. Validate required fields
     if (!data.title || !data.price || !data.category || !data.condition) {
@@ -83,5 +84,36 @@ export default async function createProductAction(data: CreateProductInput) {
       success: false,
       error: "Failed to create product listing in database.",
     }
+  }
+}
+
+
+//getting all products listed by a seller
+export async function GetAllListedProducts(sellerId:string) {
+  try {
+    const response = await prisma.product.findMany({
+      where: {
+        sellerId: sellerId//raw feed(16ec3ca6-0127-466f-82a8-3a1668cb23e2)
+      },
+      orderBy: {
+        createdAt: "asc"
+      }
+    })
+    if (response.length == 0) {
+      return {
+        success: false,
+        message: "No products listed yet!"
+      }
+    }
+    //when the product iss there
+    return {
+      status: "success",
+      data: response
+    }
+
+
+  } catch (error: any) {
+    console.error(error.message);
+    return
   }
 }

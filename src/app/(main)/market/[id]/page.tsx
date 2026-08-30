@@ -1,4 +1,4 @@
-import ProductIdPage from "@/components/cards/productIdCard"
+import ProductIdPage from "@/components/cards/buyers/productIdCard"
 export default async function Product({ params }: {
     params: Promise<{ id: string }>
 }) {

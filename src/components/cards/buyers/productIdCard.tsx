@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Separator } from "../ui/separator"
-import { Button } from "../ui/button"
+import { Separator } from "../../ui/separator"
+import { Button } from "../../ui/button"
 import { GetIndividualProduct } from "@/actions/queries"
 import { toast } from "sonner"
 import {

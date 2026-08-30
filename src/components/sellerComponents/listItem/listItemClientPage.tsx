@@ -3,10 +3,7 @@
 import React, { useState } from "react"
 import { useRouter } from "next/navigation"
 
-// import { ImageUpload } from "@/components/globals/ImageUpload"
-// import ImageUpload from "@/components/globals/ImageUpload"
-
-import createProductAction from "@/actions/product"
+import {createProductAction} from "@/actions/product"
 import {
   UploadCloud,
   AlertCircle,
@@ -147,19 +144,20 @@ export default function ListItemClientPage() {
         condition: formData.condition,
         status: statusOverride || formData.status,
         images,
-        sellerId:"16ec3ca6-0127-466f-82a8-3a1668cb23e2"//this means that I need real sellerId to list a product to the DB
+        sellerId: "16ec3ca6-0127-466f-82a8-3a1668cb23e2"//this means that I need real sellerId to list a product to the DB
       })
 
       if (!response.success) {
         setError(response.error || "Failed to save product listing. Please try again.")
         return
       }
-console.log(response.product)
+      console.log(response.product)
       // Successful DB insert -> Navigate back to seller listings page
       router.push("/sell")
 
     } catch (err) {
       console.error("Error submitting form action:", err)
+      //probably the error will occur when there will not be a valid userid
       setError("An unexpected error occurred. Please try again.")
     } finally {
       setIsSubmitting(false)
@@ -171,18 +169,11 @@ console.log(response.product)
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 dark:border-zinc-800 pb-6">
         <div>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => router.back()}
-            className="text-xs text-gray-500 hover:text-gray-900 dark:hover:text-white p-0 mb-2 gap-1 cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
-          </Button>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+    
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">
             List a New Item 📦
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-gray-500 dark:text-gray-200 mt-1">
             Create an active listing on UzaBuy to start reaching verified buyers.
           </p>
         </div>
@@ -200,10 +191,9 @@ console.log(response.product)
         {/* Main Form Area */}
         <div className="lg:col-span-8 space-y-6">
           {/* Card 1: Details */}
-          <Card className="border-gray-200 dark:border-zinc-800 rounded-xs shadow-2xs">
+          <Card className="rounded-xs shadow-2xs">
             <CardContent className="p-6 space-y-5">
               <div className="flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white border-b border-gray-100 dark:border-zinc-800 pb-3">
-                <FileText className="w-4 h-4 text-[#30B54A]" />
                 <h3>Product Details</h3>
               </div>
 
@@ -217,7 +207,7 @@ console.log(response.product)
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   disabled={isSubmitting}
-                  className="rounded-xs"
+                  className="rounded-xs text-xs"
                 />
               </div>
 
@@ -292,8 +282,7 @@ console.log(response.product)
           <Card className="border-gray-200 dark:border-zinc-800 rounded-xs shadow-2xs">
             <CardContent className="p-6 space-y-5">
               <div className="flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white border-b border-gray-100 dark:border-zinc-800 pb-3">
-                <DollarSign className="w-4 h-4 text-[#30B54A]" />
-                <h3>Pricing (KES)</h3>
+                <h3>Pricing in (KES)</h3>
               </div>
 
               <div className="space-y-2 max-w-sm">
@@ -318,12 +307,10 @@ console.log(response.product)
             </CardContent>
           </Card>
 
-          {/* Card 3: Product Media */}
           <Card className="border-gray-200 dark:border-zinc-800 rounded-xs shadow-2xs">
             <CardContent className="p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-3">
                 <div className="flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white">
-                  <UploadCloud className="w-4 h-4 text-[#30B54A]" />
                   <h3>Product Media</h3>
                 </div>
                 <span className="text-xs text-gray-400">{images.length} uploaded</span>

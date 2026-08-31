@@ -23,38 +23,60 @@ interface CreateProductInput {
 }
 
 //GLOBAL VARS
-const MARKETPLACE_PRODUCTS_KEY="marketplace:products"
-const GUEST_SELLER_ID="guest_system_seller_id"
-//..
+const MARKETPLACE_PRODUCTS_KEY = "marketplace:products"
+let static_seller_id = "16ec3ca6-0127-466f-82a8-3a1668cb23e2";
 
+//....FETCHING STATS FOR SHOP PERFORMANCE
+export async function getShopStats() {
+  try {
+    const response = await prisma.product.findMany({
+      where: {
+        sellerId: static_seller_id,
+      }
+    });
+    if (!response) {
+      return {
+        success: false,
+        message: "there is no response"
+      }
+    }
+    
+return{
+  data:response
+}
+  } catch (error: any) {
+ console.error("Prisma stats collection error:", error)
+    return {
+      success: false,
+      error: "Failed to create product listing in database.",
+    }
+  }
+}
+//end
 
 
 // Listing a product
 export async function createProductAction(data: CreateProductInput) {
   try {
-    // 1. Validate required fields
     if (!data.title || !data.price || !data.category || !data.condition) {
       return {
         success: false,
         error: "Missing required fields.",
       }
     }
-
     if (!data.sellerId) {
       return {
         success: false,
         error: "Missing seller ID.",
       }
     }
-
     if (!data.images || data.images.length === 0) {
       return {
         success: false,
         error: "At least one image is required.",
       }
     }
-
-    // 2. Create product & nested images in database
+    //  Create product & nested images in database
     const product = await prisma.product.create({
       data: {
         title: data.title,
@@ -80,11 +102,9 @@ export async function createProductAction(data: CreateProductInput) {
 
     await redis.del(MARKETPLACE_PRODUCTS_KEY)
     console.log(`redis Invalidate chache key: ${MARKETPLACE_PRODUCTS_KEY}`)
-    // 3. Revalidate Next.js cache
     revalidatePath("/sell")
     revalidatePath("/marketplace")
 
-    // 4. MUST return success object with the created product!
     return {
       success: true,
       product,
@@ -100,15 +120,14 @@ export async function createProductAction(data: CreateProductInput) {
 
 
 //getting all products listed by a seller
-export async function GetAllListedProducts(sellerId:string) {
+export async function GetAllListedProducts(sellerId: string) {
   try {
-    const cachedProducts= await redis.get(MARKETPLACE_PRODUCTS_KEY);
-    if(cachedProducts){
+    const cachedProducts = await redis.get(MARKETPLACE_PRODUCTS_KEY);
+    if (cachedProducts) {
       console.log("fetching cached products")
-      return{
-        success:true,
-        status:200,
-          // Upstash Redis automatically parses JSON, but check type just in case:
+      return {
+        success: true,
+        status: 200,
         data: typeof cachedProducts === "string" ? JSON.parse(cachedProducts) : cachedProducts,
       }
     }
@@ -117,8 +136,8 @@ export async function GetAllListedProducts(sellerId:string) {
       where: {
         sellerId: sellerId//raw feed(16ec3ca6-0127-466f-82a8-3a1668cb23e2)
       },
-      include:{
-        images:true
+      include: {
+        images: true
       },
       orderBy: {
         createdAt: "asc"
@@ -130,16 +149,11 @@ export async function GetAllListedProducts(sellerId:string) {
         message: "No products listed yet!"
       }
     }
-
- await redis.set(MARKETPLACE_PRODUCTS_KEY, response, { ex: 600 })
-
-    //when the product iss there
+    await redis.set(MARKETPLACE_PRODUCTS_KEY, response, { ex: 600 })
     return {
       status: "success",
       data: response
     }
-
-
   } catch (error: any) {
     console.error(error.message);
     return

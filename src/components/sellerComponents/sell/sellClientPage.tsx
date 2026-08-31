@@ -1,20 +1,36 @@
 "use client"
 
-import React from "react"
+import React, { useState, useEffect } from "react"
 import { Doughnut } from "react-chartjs-2"
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js"
 import { DollarSign, ShoppingBag, Tag, Plus, TrendingUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { getShopStats } from "@/actions/product"
 
 ChartJS.register(ArcElement, Tooltip, Legend)
 
 export default function SellClientPage() {
-  // Metrics Data
+  const [allItems, setAllItems] = useState<number>(0)
+
+  useEffect(() => {
+    const fetchFn = async () => {
+      try {
+        const stats = await getShopStats()
+        if (stats?.data) {
+          setAllItems(stats.data.length)
+        }
+      } catch (error: any) {
+        console.log("error in getting stats " + error)
+      }
+    }
+    fetchFn()
+  }, [])
+
   const metrics = {
-    totalListings: 8,
+    totalListings: allItems,
     totalSales: 6,
-    totalIncome: 45000, 
+    totalIncome: 45000,
   }
 
   const chartData = {
@@ -60,29 +76,26 @@ export default function SellClientPage() {
           Post New Item
         </Button>
       </div>
-<Separator></Separator>
-      {/* 2. Top KPI Stat Cards */}
+      <Separator />
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div className="bg-white dark:bg-zinc-900/20 border border-gray-100 dark:border-zinc-900 p-5 rounded-xs shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-gray-500 dark:text-gray-200 ">
+            <span className="text-xs font-semibold text-gray-500 dark:text-gray-200">
               Total Revenue
             </span>
-        
-              {/* <DollarSign className="w-5 h-5" /> */}
-         
           </div>
           <p className="text-xl font-black text-gray-900 dark:text-white">
             KSh {metrics.totalIncome.toLocaleString("en-KE")}
           </p>
-<p className="text-xs dark:text-gray-300 text-gray-500">All money in the wallet</p>
+          <p className="text-xs dark:text-gray-300 text-gray-500">All money in the wallet</p>
         </div>
 
         <div className="bg-white dark:bg-zinc-900/20 border border-gray-100 dark:border-zinc-900 p-5 rounded-xs shadow-2xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold dark:text-gray-100 text-gray-500">
               Completed Sales
-            </span>      
+            </span>
           </div>
           <p className="text-xl font-black text-gray-900 dark:text-white">
             {metrics.totalSales} items
@@ -95,16 +108,14 @@ export default function SellClientPage() {
             <span className="text-xs font-semibold dark:text-gray-100 text-gray-500">
               Active Listings
             </span>
-          
           </div>
           <p className="text-xl font-black text-gray-900 dark:text-white">
-            {metrics.totalListings} items
+            {allItems} items
           </p>
           <span className="text-xs dark:text-gray-300 text-gray-500">Published on UzaBuy marketplace</span>
         </div>
       </div>
 
-      {/* 3. Analytics Chart & Breakdown Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 bg-white dark:bg-zinc-900/20 border border-gray-200 dark:border-zinc-900/20 p-6 rounded-xs shadow-xs space-y-6">
           <div className="flex items-center justify-between">
@@ -122,7 +133,7 @@ export default function SellClientPage() {
               <Doughnut data={chartData} options={chartOptions} />
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <span className="text-2xl font-extrabold text-gray-900 dark:text-white">
-                  {metrics.totalListings + metrics.totalSales}
+                  {allItems + metrics.totalSales}
                 </span>
                 <span className="text-[10px] text-gray-500 uppercase font-semibold">
                   Total Items
@@ -130,7 +141,6 @@ export default function SellClientPage() {
               </div>
             </div>
 
-            {/* Custom Chart Legend Details */}
             <div className="flex-1 w-full space-y-4">
               <div className="flex items-center justify-between p-3 rounded-xs bg-gray-50 dark:bg-zinc-800/40 border border-gray-100 dark:border-gray-800">
                 <div className="flex items-center gap-2">
@@ -152,14 +162,13 @@ export default function SellClientPage() {
                   </span>
                 </div>
                 <span className="text-sm font-bold text-gray-900 dark:text-white">
-                  {metrics.totalListings}
+                  {allItems}
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Quick Tips / Info Sidebar */}
         <div className="lg:col-span-5 bg-gradient-to-br from-[#30B54A]/10 via-emerald-500/5 to-transparent border border-[#30B54A]/20 p-6 rounded-xs space-y-4">
           <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
             💡 Seller Growth Tip

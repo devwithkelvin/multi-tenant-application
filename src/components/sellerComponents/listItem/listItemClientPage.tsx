@@ -352,9 +352,9 @@ export default function ListItemClientPage() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#30B54A] hover:bg-[#28993e] text-white font-semibold py-6 rounded-xs shadow-xs cursor-pointer"
+                  className="w-full bg-[#092e94] hover:bg-[#0a2777] text-white font-semibold py-6 rounded-xs shadow-xs cursor-pointer"
                 >
-                  {isSubmitting ? "Publishing..." : "Publish Item Now"}
+                  {isSubmitting ? "listing..." : "List item"}
                 </Button>
 
                 <Button

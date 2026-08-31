@@ -5,7 +5,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-
+import MarketMobileBottomNav from "@/components/pages/marketBottomBar"
 export default function MarketRootLayoutPage({children}:{
     children:React.ReactNode
 }) {
@@ -20,6 +20,7 @@ export default function MarketRootLayoutPage({children}:{
             {children}
         </main>
       </SidebarInset>
+      <MarketMobileBottomNav></MarketMobileBottomNav>
     </SidebarProvider>
   )
 }

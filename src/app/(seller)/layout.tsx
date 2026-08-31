@@ -8,6 +8,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { Separator } from "@/components/ui/separator"
+import MobileBottomNav from "@/components/sellerComponents/root/mobileBottomNav"
 import {
   SidebarInset,
   SidebarProvider,
@@ -25,6 +26,7 @@ export default function SellerRootPage({children}:{
 <div>
     {children}
 </div>
+<MobileBottomNav></MobileBottomNav>
       </SidebarInset>
     </SidebarProvider>
   )

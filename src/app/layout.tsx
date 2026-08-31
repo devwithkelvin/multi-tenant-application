@@ -28,7 +28,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${roboto.className}  h-full antialiased`}
-    suppressHydrationWarning
+     suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>

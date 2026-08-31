@@ -1,21 +1,69 @@
+// "use client"
+
+// import Link from "next/link"
+// import { ChevronRight } from "lucide-react"
+// import {
+//   Collapsible,
+//   CollapsibleContent,
+//   CollapsibleTrigger,
+// } from "@/components/ui/collapsible"
+// import {
+//   SidebarGroup,
+//   SidebarGroupLabel,
+//   SidebarMenu,
+//   SidebarMenuButton,
+//   SidebarMenuItem,
+//   SidebarMenuSub,
+//   SidebarMenuSubButton,
+//   SidebarMenuSubItem,
+// } from "@/components/ui/sidebar"
+
+// export function NavMain({
+//   items,
+// }: {
+//   items: {
+//     title: string
+//     url: string
+//     icon?: React.ReactNode
+//     isActive?: boolean
+//     items?: {
+//       title: string
+//       url: string
+//     }[]
+//   }[]
+// }) {
+//   return (
+//     <SidebarGroup>
+//       <SidebarMenu>
+//         {items.map((item) => {
+      
+//           return (
+//             <SidebarMenuItem key={item.title}>
+//               <SidebarMenuButton
+//                 tooltip={item.title}
+//                 render={<Link href={item.url} />}
+//                                   className="data-[active=true]:bg-secondarymain data-[active=true]:text-gray-50 text-gray-600 py-6 dark:data-[active=false]:text-gray-300"
+
+//               >
+//                 {item.icon}
+//                 <span className="text-md text-gray-800">{item.title}</span>
+//               </SidebarMenuButton>
+//             </SidebarMenuItem>
+//           )
+//         })}
+//       </SidebarMenu>
+//     </SidebarGroup>
+//   )
+// }
 "use client"
 
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+import { usePathname } from "next/navigation"
 import {
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar"
 
 export function NavMain({
@@ -32,57 +80,25 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const pathname = usePathname()
+
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => {
-          const hasSubItems = item.items && item.items.length > 0
+          // Check if current route matches item URL
+          const isActive = pathname === item.url || pathname.startsWith(`${item.url}/`)
 
-          // Collapsible dropdown for items with sub-menu items
-          if (hasSubItems) {
-            return (
-              <Collapsible
-                key={item.title}
-                
-                defaultOpen={item.isActive}
-                className="group/collapsible"
-              >
-                <SidebarMenuItem>
-                  <CollapsibleTrigger
-                    render={<SidebarMenuButton tooltip={item.title} />}
-                  >
-                    {item.icon}
-                    <span>{item.title}</span>
-                    <ChevronRight className="ml-auto text-xs transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <SidebarMenuSub>
-                      {item.items?.map((subItem) => (
-                        <SidebarMenuSubItem key={subItem.title}>
-                          <SidebarMenuSubButton
-                            render={<Link href={subItem.url} />}
-                          >
-                            <span>{subItem.title}</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                </SidebarMenuItem>
-              </Collapsible>
-            )
-          }
-
-          // Single top-level link item
           return (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton
                 tooltip={item.title}
+                isActive={isActive}
                 render={<Link href={item.url} />}
+                className="py-6 text-gray-600 dark:text-gray-300 data-[active=true]:bg-secondarymain data-[active=true]:text-white data-[active=true]:font-semibold"
               >
                 {item.icon}
-                <span>{item.title}</span>
+                <span className="text-md text-inherit">{item.title}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           )

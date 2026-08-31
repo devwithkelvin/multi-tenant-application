@@ -1,54 +1,8 @@
-// import {
-//     Breadcrumb,
-//     BreadcrumbItem,
-//     BreadcrumbLink,
-//     BreadcrumbList,
-//     BreadcrumbPage,
-//     BreadcrumbSeparator,
-// } from "@/components/ui/breadcrumb"
-// import {
-//     SidebarInset,
-//     SidebarProvider,
-//     SidebarTrigger,
-// } from "@/components/ui/sidebar"
-// import { Separator } from "@base-ui/react"
-// import { ModeToggle } from "@/components/globals/themeToggle"
-// export default function SellerSiteHeader() {
-//     return (
-
-//         <header className="sticky top-0 z-50 flex h-16 w-full shrink-0 items-center justify-between border-b bg-background/95 px-4 backdrop-blur transition-[height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-//             <div className="flex items-center gap-2 px-4">
-//                 <SidebarTrigger className="-ml-1" />
-//                 <Separator
-//                     orientation="vertical"
-//                     className="mr-2 data-vertical:h-4 data-vertical:self-auto"
-//                 />
-//                 <Breadcrumb>
-//                     <BreadcrumbList>
-//                         <BreadcrumbItem className="hidden md:block">
-//                             <BreadcrumbLink href="#">
-//                                 Build Your Application
-//                             </BreadcrumbLink>
-//                         </BreadcrumbItem>
-//                         <BreadcrumbSeparator className="hidden md:block" />
-//                         <BreadcrumbItem>
-//                             <BreadcrumbPage>Data Fetching</BreadcrumbPage>
-//                         </BreadcrumbItem>
-//                     </BreadcrumbList>
-//                 </Breadcrumb>
-//             </div>
-//             <ModeToggle></ModeToggle>
-//         </header>
-
-//     )
-// }
 "use client"
-
 import React, { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-
 import { ModeToggle } from "@/components/globals/themeToggle"
 import {
   Breadcrumb,
@@ -60,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
+import { Settings } from "lucide-react"
 
 export default function SellerSiteHeader() {
   const pathname = usePathname()
@@ -92,7 +47,6 @@ export default function SellerSiteHeader() {
               </BreadcrumbItem>
             )}
 
-            {/* --- MOBILE VIEW (Truncated with Ellipsis if > 2 segments) --- */}
             {pathSegments.length > 2 && (
               <div className="flex sm:hidden items-center gap-1.5 min-w-0">
                 <BreadcrumbSeparator />
@@ -110,7 +64,6 @@ export default function SellerSiteHeader() {
               </div>
             )}
 
-            {/* Mobile rendering for 1 or 2 segments */}
             {pathSegments.length > 0 && pathSegments.length <= 2 && (
               <div className="flex sm:hidden items-center gap-1.5 min-w-0">
                 {pathSegments.map((segment, index) => {
@@ -143,7 +96,6 @@ export default function SellerSiteHeader() {
               </div>
             )}
 
-            {/* --- DESKTOP VIEW (Full path rendering) --- */}
             <div className="hidden sm:flex items-center gap-1.5">
               {pathSegments.map((segment, index) => {
                 const isLast = index === pathSegments.length - 1
@@ -177,17 +129,8 @@ export default function SellerSiteHeader() {
         </Breadcrumb>
       </div>
 
-      {/* Right Controls */}
       <div className="flex items-center gap-3 flex-shrink-0">
-        <div className="relative h-8 w-8 rounded-xs overflow-hidden border border-border shadow-xs flex-shrink-0">
-          <Image
-            src={avatarUrl}
-            alt="KN Avatar"
-            fill
-            className="object-cover"
-            unoptimized
-          />
-        </div>
+          <Settings></Settings>
         <ModeToggle />
       </div>
     </header>

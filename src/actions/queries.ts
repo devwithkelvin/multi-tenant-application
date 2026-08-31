@@ -1,53 +1,59 @@
 "use server"
-import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
-import { error } from "console";
-import { headers } from "next/headers";
-import { success } from "zod";
+import { redis } from "@/lib/redis";
+const MARKETPLACE_PRODUCTS_KEY="marketplace:products"
+
 //queries for the users(buyers)
 export async function GetAllProducts() {
-try {
-// const session: any = await auth.api.getSession({
-//     headers: await headers()
-// })
-// if (!session.user?.id) {
-//     console.log("401, not authenticated")
-//     return {
-//         success: false,
-//         error: "products not fetched, user not authenticated"
-//     }
-// }
-const products = await prisma.product.findMany({
-	include: {
-		images: true,
-		seller: true,
-	},
-	orderBy: {
-		createdAt: "desc",
-	},
-})
+  try {
+    // Check Redis Cache
+    const cachedProducts = await redis.get(MARKETPLACE_PRODUCTS_KEY)
 
-if (!products || products.length === 0) {
-	return {
-		success: false,
-		error: "Cannot get products from the marketplace",
-	}
-}
+    if (cachedProducts) {
+      console.log("Returning cached products")
+      return {
+        success: true,
+        status: 200,
+        // Upstash Redis automatically parses JSON, but check type just in case:
+        data: typeof cachedProducts === "string" ? JSON.parse(cachedProducts) : cachedProducts,
+      }
+    }
 
-return {
-	success: true,
-	status: 200,
-	data: products,
-}
-} catch (err: any) {
-console.error("Error occured" + err.message)
-return {
-	success: false,
-	error: "500 error " + err.message
-}
-}
-}
+    //  fetch from DB
+    console.log("Fetching from Database")
+    const products = await prisma.product.findMany({
+      include: {
+        images: true,
+        seller: true,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
 
+    if (!products || products.length === 0) {
+      return {
+        success: false,
+        error: "Cannot get products from the marketplace",
+      }
+    }
+
+    // 3. Store result in Redis with TTL (e.g., 600 seconds / 10 minutes)
+    await redis.set(MARKETPLACE_PRODUCTS_KEY, products, { ex: 600 })
+
+    return {
+      success: true,
+      status: 200,
+      data: products,
+    }
+  } catch (err: any) {
+    console.error("Error occurred: " + err.message)
+    return {
+      success: false,
+      error: "500 error " + err.message,
+    }
+  }
+}
 //getting individual product with ID
 export async function GetIndividualProduct(productId: string) {
 try {

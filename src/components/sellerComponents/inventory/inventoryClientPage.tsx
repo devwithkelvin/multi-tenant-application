@@ -4,28 +4,24 @@ import InventoryCard from "@/components/cards/sellers/inventoryCard"
 import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 
-// interface Product{
-
-// }
-
 export default async function InventoryClientPage() {
   const allItems = await GetAllListedProducts("16ec3ca6-0127-466f-82a8-3a1668cb23e2");
   return (
     <div>
       <div className="md:flex space-y-4 md:p-8 p-4 items-start justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">Inventory and listed products.</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-white">Inventory and listed products.</h1>
           <p className="text-sm text-gray-500 dark:text-gray-200 mt-1">Manage your active stock, draft listings, and past sales on UzaBuy.</p>
         </div>
-        <Button className="bg-green-600 cursor-pointer hover:bg-green-700 text-white rounded-xs px-12 py-6 md:px-8 md:py-4" variant={"default"}>
+        <Button className="bg-[#092e94] cursor-pointer hover:bg-[#052785] text-white rounded-xs px-12 py-6 md:px-8 md:py-4" variant={"default"}>
           <Plus></Plus>
           <span>    List Item
           </span>    </Button>
       </div>{/*header section*/}
       <Separator></Separator>
       {/* main section*/}
-      <div className="md:grid grid-cols-3 space-y-6">
-        <InventoryCard allItems={allItems?.data}></InventoryCard>
+      <div>
+        <InventoryCard  allItems={allItems?.data}></InventoryCard>
       </div>
     </div>
   )

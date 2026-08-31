@@ -2,6 +2,7 @@
 //all product related functions
 import prisma from "@/lib/prisma"
 import { ProductStatus } from "@/generated/prisma"
+import { redis } from "@/lib/redis"
 import { revalidatePath } from "next/cache"
 import { success } from "zod"
 
@@ -20,6 +21,13 @@ interface CreateProductInput {
   images: ProductImageInput[]
   sellerId?: string
 }
+
+//GLOBAL VARS
+const MARKETPLACE_PRODUCTS_KEY="marketplace:products"
+const GUEST_SELLER_ID="guest_system_seller_id"
+//..
+
+
 
 // Listing a product
 export async function createProductAction(data: CreateProductInput) {
@@ -69,6 +77,9 @@ export async function createProductAction(data: CreateProductInput) {
       },
     })
 
+
+    await redis.del(MARKETPLACE_PRODUCTS_KEY)
+    console.log(`redis Invalidate chache key: ${MARKETPLACE_PRODUCTS_KEY}`)
     // 3. Revalidate Next.js cache
     revalidatePath("/sell")
     revalidatePath("/marketplace")
@@ -91,9 +102,23 @@ export async function createProductAction(data: CreateProductInput) {
 //getting all products listed by a seller
 export async function GetAllListedProducts(sellerId:string) {
   try {
+    const cachedProducts= await redis.get(MARKETPLACE_PRODUCTS_KEY);
+    if(cachedProducts){
+      console.log("fetching cached products")
+      return{
+        success:true,
+        status:200,
+          // Upstash Redis automatically parses JSON, but check type just in case:
+        data: typeof cachedProducts === "string" ? JSON.parse(cachedProducts) : cachedProducts,
+      }
+    }
+    console.log("fetching from DB")//if the response doesnt exist in the cache
     const response = await prisma.product.findMany({
       where: {
         sellerId: sellerId//raw feed(16ec3ca6-0127-466f-82a8-3a1668cb23e2)
+      },
+      include:{
+        images:true
       },
       orderBy: {
         createdAt: "asc"
@@ -105,6 +130,9 @@ export async function GetAllListedProducts(sellerId:string) {
         message: "No products listed yet!"
       }
     }
+
+ await redis.set(MARKETPLACE_PRODUCTS_KEY, response, { ex: 600 })
+
     //when the product iss there
     return {
       status: "success",

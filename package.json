@@ -16,6 +16,7 @@
     "@prisma/client": "^6.4.0",
     "@sentry/nextjs": "10",
     "@shadcn/react": "^0.2.1",
+    "@upstash/redis": "^1.38.3",
     "better-auth": "^1.6.23",
     "chart.js": "^4.5.1",
     "class-variance-authority": "^0.7.1",

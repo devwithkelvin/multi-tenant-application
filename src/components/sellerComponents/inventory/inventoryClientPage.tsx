@@ -13,10 +13,13 @@ export default async function InventoryClientPage() {
           <h1 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-white">Inventory and listed products.</h1>
           <p className="text-sm text-gray-500 dark:text-gray-200 mt-1">Manage your active stock, draft listings, and past sales on UzaBuy.</p>
         </div>
-        <Button className="bg-[#092e94] cursor-pointer hover:bg-[#052785] text-white rounded-xs px-12 py-6 md:px-8 md:py-4" variant={"default"}>
+        <Button className="bg-[#092e94]  cursor-pointer hover:bg-[#052785] text-white rounded-xs px-12 py-6 md:px-8 md:py-4" variant={"default"}>
+          <a href="/list" className="flex items-center gap-4">
           <Plus></Plus>
           <span>    List Item
-          </span>    </Button>
+          </span>
+          </a>
+              </Button>
       </div>{/*header section*/}
       <Separator></Separator>
       {/* main section*/}

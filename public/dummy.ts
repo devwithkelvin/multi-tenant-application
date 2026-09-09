@@ -66,28 +66,28 @@ export const dummyProducts: Product[] = [
     instock: true,
     images: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop"
   },
-//   {
-//     productId: "prod-007",
-//     name: "Ergonomic Mesh Office Chair",
-//     price: 160.00,
-//     seller: "Modern Space Office Supplies",
-//     category: "Furniture",
-//     status: "brand-new",
-//     reviews: "Saved my lower back during long remote work shifts.",
-//     instock: true,
-//     images: "https://images.unsplash.com/photo-1580481072645-022f9a6d1270?q=80&w=800&auto=format&fit=crop"
-//   },
-//   {
-//     productId: "prod-008",
-//     name: "De'Longhi Dedica Espresso Machine",
-//     price: 195.00,
-//     seller: "Barista Den",
-//     category: "Home & Kitchen",
-//     status: "second-hand",
-//     reviews: "Works great, just needed a quick descaling. Crema is fantastic!",
-//     instock: true,
-//     images: "https://images.unsplash.com/photo-1517668808822-9fea0282b941?q=80&w=800&auto=format&fit=crop"
-//   },
+  //   {
+  //     productId: "prod-007",
+  //     name: "Ergonomic Mesh Office Chair",
+  //     price: 160.00,
+  //     seller: "Modern Space Office Supplies",
+  //     category: "Furniture",
+  //     status: "brand-new",
+  //     reviews: "Saved my lower back during long remote work shifts.",
+  //     instock: true,
+  //     images: "https://images.unsplash.com/photo-1580481072645-022f9a6d1270?q=80&w=800&auto=format&fit=crop"
+  //   },
+  //   {
+  //     productId: "prod-008",
+  //     name: "De'Longhi Dedica Espresso Machine",
+  //     price: 195.00,
+  //     seller: "Barista Den",
+  //     category: "Home & Kitchen",
+  //     status: "second-hand",
+  //     reviews: "Works great, just needed a quick descaling. Crema is fantastic!",
+  //     instock: true,
+  //     images: "https://images.unsplash.com/photo-1517668808822-9fea0282b941?q=80&w=800&auto=format&fit=crop"
+  //   },
   {
     productId: "prod-009",
     name: "Logitech MX Master 3S Wireless Mouse",

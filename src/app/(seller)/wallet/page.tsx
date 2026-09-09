@@ -1,4 +1,4 @@
-import WalletClientPage from "@/components/sellerComponents/wallet/walletClietnPage"
+import WalletClientPage from "@/components/sellerComponents/wallet/walletClientPage"
 export default function WalletPage() {
     return (
         <div>

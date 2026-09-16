@@ -57,10 +57,10 @@ export default function CartClientPage() {
           {cart.map((item: any, index: number) => {
             const product = item.product || item
 
-            const uniqueKey = 
-              item.id || 
-              product.id || 
-              product.productId || 
+            const uniqueKey =
+              item.id ||
+              product.id ||
+              product.productId ||
               `cart-item-${index}`
 
             const productId = product.id || product.productId
@@ -76,9 +76,9 @@ export default function CartClientPage() {
             }
 
             const rawTitle = product.title || product.name || "Untitled Product"
-            const sellerName = 
-              typeof product.seller === "object" 
-                ? (product.seller?.storeName || product.seller?.name || "Verified Merchant") 
+            const sellerName =
+              typeof product.seller === "object"
+                ? (product.seller?.storeName || product.seller?.name || "Verified Merchant")
                 : (product.seller || "Verified Merchant")
 
             return (
@@ -153,10 +153,11 @@ export default function CartClientPage() {
                 KSh {grandTotal.toLocaleString("en-KE")}
               </span>
             </div>
-
-            <Button className="w-full cursor-pointer bg-[#30B54A] hover:bg-[#28993e] text-white font-semibold py-6 rounded-xs shadow-sm shadow-[#30B54A]/20 transition-all text-base mt-2">
-              Proceed to Checkout
-            </Button>
+            <Link href="/cart/checkout">
+              <Button className="w-full cursor-pointer bg-[#30B54A] hover:bg-[#28993e] text-white font-semibold py-6 rounded-xs shadow-sm shadow-[#30B54A]/20 transition-all text-base mt-2">
+                Proceed to Checkout
+              </Button>
+            </Link>
 
             <div className="flex items-center justify-center gap-2 pt-2 text-xs text-gray-500 dark:text-gray-400">
               <HandCoins className="w-4 h-4 text-[#30B54A]" />

@@ -1,18 +1,4 @@
-// "use client"
-// export default function CheckoutClientPage() {
-//     const products: any | null = localStorage.getItem('uzabuy_cart');
-
-//     return (
-//         <div>
-//             {products.product.map((prod: any) => (
-//                 <p>{prod.id}</p>
-//             ))}
-//         </div>
-//     )
-// }
-
 "use client"
-
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ShoppingBag, Tag, Trash2 } from "lucide-react"
@@ -184,7 +170,7 @@ export default function CheckoutClientPage() {
             </div>
 
             <Button className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
-              Proceed to Payment
+Pay Via Mpesa
             </Button>
           </div>
         </div>

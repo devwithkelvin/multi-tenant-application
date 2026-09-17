@@ -1,9 +1,14 @@
-export default async function InventoryId({ params }: {
-    params: Promise<{ id: string | number }>
+import InventoryProductClientPage from "@/components/sellerComponents/inventory/productId/productId"
+import GetInventoryProductbyId from "@/actions/product"
+export default async function InventoryProductId({params}:{
+    params:Promise<{id:string}>
 }) {
-    const { id } = await params
+    const {id}=await params
+    const product=  GetInventoryProductbyId(id)
+    console.log((await product).data)
     return (
-        <div>market page {id}</div>
+        <div>
+            <InventoryProductClientPage productId={id}></InventoryProductClientPage>
+        </div>
     )
 }
-

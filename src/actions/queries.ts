@@ -1,6 +1,7 @@
   "use server"
   import prisma from "@/lib/prisma";
   import { redis } from "@/lib/redis";
+  import Error from "next/error";
   const MARKETPLACE_PRODUCTS_KEY="marketplace:products"
 
   //queries for the users(buyers)
@@ -88,4 +89,13 @@
     error: "500 error " + err.message
   }
   }
+  }
+
+  //pay via mpesa v1
+  export async function payViaMpesa(){
+    try{
+
+    }catch(err:any){
+
+    }
   }

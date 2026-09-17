@@ -1,10 +1,11 @@
 "use server"
 //all product related functions
 import prisma from "@/lib/prisma"
-import { ProductStatus } from "@/generated/prisma"
+import { Prisma, ProductStatus } from "@/generated/prisma"
 import { redis } from "@/lib/redis"
 import { revalidatePath } from "next/cache"
 import { success } from "zod"
+import { Pridi } from "next/font/google"
 
 interface ProductImageInput {
   url: string
@@ -40,12 +41,12 @@ export async function getShopStats() {
         message: "there is no response"
       }
     }
-    
-return{
-  data:response
-}
+
+    return {
+      data: response
+    }
   } catch (error: any) {
- console.error("Prisma stats collection error:", error)
+    console.error("Prisma stats collection error:", error)
     return {
       success: false,
       error: "Failed to create product listing in database.",
@@ -155,7 +156,32 @@ export async function GetAllListedProducts(sellerId: string) {
       data: response
     }
   } catch (error: any) {
-    console.error(error.message);
+    console.log(error.message);
     return
+  }
+}
+//get a listed product to show on the inventory Id section
+export default async function GetInventoryProductbyId(id: string) {
+  try {
+    const productId = id;
+    const response = await prisma.product.findUnique({
+      where: {
+        id: productId,
+      }
+    })
+    if (!response) {
+      return {
+        message: "No product listed has Id " + productId
+      }
+    }
+    return {
+      status: "success",
+      data: response
+    }
+  } catch (err: any) {
+    console.log("error occured when collecting product details" + err.message);
+    return {
+      message: "Error occured in accessing the inventory product"
+    }
   }
 }

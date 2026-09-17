@@ -54,7 +54,7 @@ const data = {
     },
     {
       title: "Orders",
-      url: "#",
+      url: "/orders",
       icon: (
         <Box
         />
@@ -63,7 +63,7 @@ const data = {
     },
     {
       title: "Wallet",
-      url: "#",
+      url: "/wallet",
       icon: (
         <Wallet
         />
@@ -71,7 +71,7 @@ const data = {
     },
       {
       title: "Settings",
-      url: "#",
+      url: "/settings",
       icon: (
         <Settings
         />

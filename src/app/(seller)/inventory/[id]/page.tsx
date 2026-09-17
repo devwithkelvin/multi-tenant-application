@@ -8,7 +8,7 @@ export default async function InventoryProductId({params}:{
     console.log((await product).data)
     return (
         <div>
-            <InventoryProductClientPage productId={id}></InventoryProductClientPage>
+            <InventoryProductClientPage product={(await product).data}></InventoryProductClientPage>
         </div>
     )
 }

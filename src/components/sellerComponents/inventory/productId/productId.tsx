@@ -1,7 +1,11 @@
-export default function InventoryProductClientPage({ productId }: { productId: string }) {
+export default function InventoryProductClientPage({ product }: { product: any }) {
   return (
     <div>
-      <p>nested product id is {productId}</p>
+     {product.map((prod:any)=>(
+        <div key={prod.id}>
+            <p>{prod.title}</p>
+        </div>
+     ))}
     </div>
   )
 }

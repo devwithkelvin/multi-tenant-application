@@ -1,7 +1,7 @@
 "use client"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { empty } from "../../../public/images"
+import { empty } from "../../../../public/images"
 import { useCart } from "@/context/cartContext"
 export default function EmptyCartClientPage() {
     return (

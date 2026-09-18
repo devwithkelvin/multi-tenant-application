@@ -1,5 +1,6 @@
-"use client"
 
+"use client"
+import { Button } from "@/components/ui/button"
 import React, { useState } from "react"
 import Link from "next/link"
 import {
@@ -76,24 +77,8 @@ export default function InventoryProductClientPage({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 pb-6 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-wrap items-center justify-end gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
-       
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href={`/inventory/edit/${item.id}`}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-blue-600 px-4 py-3 text-xs  text-white shadow-xs transition-colors hover:bg-blue-700 "
-          >
-            <Pencil className="h-3.5 w-3.5" />
-            Edit Product
-          </Link>
-          <button
-            className="inline-flex items-center gap-1.5 rounded-sm border  bg-red-600 px-4 py-3 text-xs  text-white transition-colors"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-
-Delete          </button>
-        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -150,7 +135,7 @@ Delete          </button>
               </span>
             </div>
 
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-700 dark:text-gray-100 sm:text-3xl">
               {item.title}
             </h1>
           </div>
@@ -158,7 +143,7 @@ Delete          </button>
           {/* Price & Listing Status Box */}
           <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">
+              <p className="text-xs font-medium  tracking-wide text-zinc-500">
                 Listing Price
               </p>
               <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
@@ -167,7 +152,7 @@ Delete          </button>
             </div>
 
             <div className="text-right">
-              <p className="text-xs font-medium uppercase tracking-wider text-zinc-500 mb-1">
+              <p className="text-xs font-medium  text-zinc-500 mb-1">
                 Status
               </p>
               <span
@@ -201,7 +186,7 @@ Delete          </button>
 
           {/* Technical Metadata Table */}
           <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
-            <div className="bg-zinc-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:bg-zinc-900">
+            <div className="bg-zinc-50 px-4 py-2.5 text-xs font-semibold uppercase text-zinc-500 dark:bg-zinc-900">
               System Metadata
             </div>
             <div className="divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
@@ -229,6 +214,25 @@ Delete          </button>
               )}
             </div>
           </div>
+                <div className="flex flex-wrap justify-end items-center gap-2">
+        <Button variant={"outline"} className="py-5 cursor-pointer rounded-xs px-8">
+          <Link
+            href={`/inventory/edit/${item.id}`}
+            className="inline-flex items-center  gap-1.5 text-gray-800 rounded-xs  text-xs shadow-xs transition-colors"
+          >
+            <Pencil className="h-3.5 w-3.5" />
+            Edit Product
+          </Link>
+        </Button>
+
+          <Button
+          className="py-5 rounded-xs cursor-pointer px-8"
+          variant={"default"}
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+
+Delete Product        </Button>
+        </div>
         </div>
       </div>
     </div>

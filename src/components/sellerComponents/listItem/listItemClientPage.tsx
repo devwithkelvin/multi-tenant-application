@@ -25,7 +25,7 @@ import {
 } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import ImageUpload from "@/components/globals/imageUpload"
+import ImageUpload from "@/components/globals/uploads/imageUpload"
 
 const CATEGORIES = [
   "Electronics",

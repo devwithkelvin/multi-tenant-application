@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator"
 import ProductMenu from "@/components/modals/productMenu"
 import ClearCartModal from "@/components/modals/clearCart"
 import { Button } from "@/components/ui/button"
-import EmptyCartClientPage from "@/components/globals/emptyCart"
+import EmptyCartClientPage from "@/components/globals/empties/emptyCart"
 import { useCart } from "@/context/cartContext"
 import { ArrowLeft, ShieldCheck } from "lucide-react"
 

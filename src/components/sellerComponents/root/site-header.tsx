@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { ModeToggle } from "@/components/globals/themeToggle"
+import { ModeToggle } from "@/components/globals/themes/themeToggle"
 import {
   Breadcrumb,
   BreadcrumbEllipsis,

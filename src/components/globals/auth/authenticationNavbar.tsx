@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { logo } from "../../../public/images"
-import { ModeToggle } from "./themeToggle"
+import { ModeToggle } from "./themes/themeToggle"
 
 export default function AuthenticationNavbar() {
   return (

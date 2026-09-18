@@ -1,5 +1,5 @@
 import ProductCard from "@/components/cards/buyers/productCard"
-import SearchBar from "@/components/globals/searchComponent"
+import SearchBar from "@/components/globals/searchBars/searchComponent"
 import { GetAllProducts } from "@/actions/queries"
 
 export default async function MarketPage() {

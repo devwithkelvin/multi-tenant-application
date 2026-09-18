@@ -6,6 +6,7 @@ import { redis } from "@/lib/redis"
 import { revalidatePath } from "next/cache"
 import { success } from "zod"
 import { Pridi } from "next/font/google"
+import { Images } from "lucide-react"
 
 interface ProductImageInput {
   url: string
@@ -167,6 +168,9 @@ export default async function GetInventoryProductbyId(id: string) {
     const response = await prisma.product.findUnique({
       where: {
         id: productId,
+      }, 
+       include: {
+        images:true
       }
     })
     if (!response) {
@@ -176,7 +180,8 @@ export default async function GetInventoryProductbyId(id: string) {
     }
     return {
       status: "success",
-      data: response
+      data: response,
+      Images:response.images
     }
   } catch (err: any) {
     console.log("error occured when collecting product details" + err.message);

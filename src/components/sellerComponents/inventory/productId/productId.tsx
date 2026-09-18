@@ -1,14 +1,14 @@
-
 "use client"
+
 import { Button } from "@/components/ui/button"
+import DeleteConfirmationModal from "@/components/modals/deleteProduct"
+import EditProductModal from "@/components/modals/editProduct" // 1. Import Modal
 import React, { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
-  ArrowLeft,
   Pencil,
   Trash2,
-  Copy,
-  Eye,
   Tag,
   Box,
   Hash,
@@ -51,7 +51,19 @@ export default function InventoryProductClientPage({
   product,
   images,
 }: InventoryProductClientPageProps) {
+  const router = useRouter()
   const item = product[0]
+
+  const primaryImg = images?.find((img) => img.isPrimary) || images?.[0]
+  const [activeImage, setActiveImage] = useState<ProductImage | undefined>(primaryImg)
+  
+  // Delete Modal State
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  // 2. Edit Modal State Management
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false)
+  const [isUpdating, setIsUpdating] = useState(false)
 
   if (!item) {
     return (
@@ -67,21 +79,41 @@ export default function InventoryProductClientPage({
     )
   }
 
-  const primaryImg = images.find((img) => img.isPrimary) || images[0]
-  const [activeImage, setActiveImage] = useState<ProductImage | undefined>(primaryImg)
+  // Handle product update
+  const handleEditSave = async (updatedData: Partial<ProductInterface>) => {
+    setIsUpdating(true)
+    try {
+      // Execute Server Action here:
+      // await updateProductAction(item.id, updatedData)
+      console.log("Saving changes for product ID:", item.id, updatedData)
 
+      setIsEditModalOpen(false)
+      router.refresh()
+    } catch (error) {
+      console.error("Failed to update product:", error)
+    } finally {
+      setIsUpdating(false)
+    }
+  }
 
-
-  const handleDuplicate = () => {
-    console.log("Duplicating product:", item.id)
+  const handleDeleteConfirm = async () => {
+    setIsDeleting(true)
+    try {
+      console.log("Deleting product with ID:", item.id)
+      setIsDeleteModalOpen(false)
+      router.push("/inventory")
+      router.refresh()
+    } catch (error) {
+      console.error("Failed to delete product:", error)
+    } finally {
+      setIsDeleting(false)
+    }
   }
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-6 py-8 sm:px-6 lg:px-8">
-      <div className="mb-6 flex flex-wrap items-center justify-end gap-4 border-b border-zinc-200 pb-5 dark:border-zinc-800">
-      </div>
-
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Left Column: Image Gallery */}
         <div className="space-y-4 lg:col-span-6">
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             {activeImage ? (
@@ -121,7 +153,7 @@ export default function InventoryProductClientPage({
           )}
         </div>
 
-        {/* Right Column: Listing Data & Metadata */}
+        {/* Right Column: Listing Details */}
         <div className="flex flex-col space-y-6 lg:col-span-6">
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -140,10 +172,10 @@ export default function InventoryProductClientPage({
             </h1>
           </div>
 
-          {/* Price & Listing Status Box */}
+          {/* Price & Status Box */}
           <div className="flex items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/50">
             <div>
-              <p className="text-xs font-medium  tracking-wide text-zinc-500">
+              <p className="text-xs font-medium tracking-wide text-zinc-500">
                 Listing Price
               </p>
               <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
@@ -152,7 +184,7 @@ export default function InventoryProductClientPage({
             </div>
 
             <div className="text-right">
-              <p className="text-xs font-medium  text-zinc-500 mb-1">
+              <p className="mb-1 text-xs font-medium text-zinc-500">
                 Status
               </p>
               <span
@@ -172,7 +204,7 @@ export default function InventoryProductClientPage({
             </div>
           </div>
 
-          {/* Description Section */}
+          {/* Description */}
           <div className="space-y-2">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Description
@@ -184,12 +216,12 @@ export default function InventoryProductClientPage({
             </div>
           </div>
 
-          {/* Technical Metadata Table */}
+          {/* Metadata Table */}
           <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
             <div className="bg-zinc-50 px-4 py-2.5 text-xs font-semibold uppercase text-zinc-500 dark:bg-zinc-900">
               System Metadata
             </div>
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
+            <div className="divide-y divide-zinc-200 text-xs dark:divide-zinc-800">
               <div className="flex justify-between p-3">
                 <span className="inline-flex items-center gap-2 text-zinc-500">
                   <Hash className="h-3.5 w-3.5" /> Product Identifier
@@ -214,27 +246,47 @@ export default function InventoryProductClientPage({
               )}
             </div>
           </div>
-                <div className="flex flex-wrap justify-end items-center gap-2">
-        <Button variant={"outline"} className="py-5 cursor-pointer rounded-xs px-8">
-          <Link
-            href={`/inventory/edit/${item.id}`}
-            className="inline-flex items-center  gap-1.5 text-gray-800 rounded-xs  text-xs shadow-xs transition-colors"
-          >
-            <Pencil className="h-3.5 w-3.5" />
-            Edit Product
-          </Link>
-        </Button>
 
-          <Button
-          className="py-5 rounded-xs cursor-pointer px-8"
-          variant={"default"}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {/* 3. Trigger Edit Modal on Click */}
+            <Button
+              variant={"outline"}
+              className="cursor-pointer rounded-xs px-8 py-5"
+              onClick={() => setIsEditModalOpen(true)}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              Edit Product
+            </Button>
 
-Delete Product        </Button>
-        </div>
+            <Button
+              className="cursor-pointer rounded-xs px-8 py-5"
+              variant={"destructive"}
+              onClick={() => setIsDeleteModalOpen(true)}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Delete Product
+            </Button>
+          </div>
         </div>
       </div>
+
+      {/* 4. Render Modals */}
+      <EditProductModal
+        isOpen={isEditModalOpen}
+        product={item}
+        isUpdating={isUpdating}
+        onClose={() => setIsEditModalOpen(false)}
+        onSave={handleEditSave}
+      />
+
+      <DeleteConfirmationModal
+        isOpen={isDeleteModalOpen}
+        title={`Delete "${item.title}"?`}
+        isDeleting={isDeleting}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleDeleteConfirm}
+      />
     </div>
   )
 }

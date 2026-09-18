@@ -1,4 +1,4 @@
-import { Button } from "../ui/button"
+import { Button } from "@/components/ui/button"
 import { signIn } from "@/lib/auth-client"
 export default function GoogleAuthentication() {
     //handle google auth

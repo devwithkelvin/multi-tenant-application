@@ -1,4 +1,4 @@
-import AuthenticationNavbar from "@/components/globals/authenticationNavbar"
+import AuthenticationNavbar from "@/components/globals/auth/authenticationNavbar"
 export default function AuthenticationRootLayout({ children }: {
     children: React.ReactNode
 }) {

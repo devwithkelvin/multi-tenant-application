@@ -1,7 +1,6 @@
 import Image from "next/image"
-import { logo } from "../../../public/images"
-import { ModeToggle } from "./themes/themeToggle"
-
+import { logo } from "../../../../public/images"
+import { ModeToggle } from "../themes/themeToggle"
 export default function AuthenticationNavbar() {
   return (
     <div className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm">

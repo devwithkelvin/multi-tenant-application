@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ShoppingBag, Tag, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
+import { stkPush } from "@/actions/payments/mpesa"
 export default function CheckoutClientPage() {
   const [cartItems, setCartItems] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -46,6 +46,9 @@ export default function CheckoutClientPage() {
     const price = Number(product.price || 0)
     return acc + price * qty
   }, 0)
+
+
+
 
   if (isLoading) {
     return (
@@ -169,9 +172,9 @@ export default function CheckoutClientPage() {
               </div>
             </div>
 
-            <Button className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
+            {/* <Button onClick={()=>stkPush()} className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
 Pay Via Mpesa
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>

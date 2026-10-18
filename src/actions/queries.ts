@@ -91,11 +91,13 @@
   }
   }
 
-  //pay via mpesa v1
-  export async function payViaMpesa(){
-    try{
+//getting the buyer in session
+export async function getBuyerInSession(){
+  try{
+const buyer=await prisma.user.findUnique({where:{
+  id:""
+}})
+  }catch(err:any){
 
-    }catch(err:any){
-
-    }
   }
+}

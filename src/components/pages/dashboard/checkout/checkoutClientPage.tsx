@@ -48,8 +48,6 @@ export default function CheckoutClientPage() {
   }, 0)
 
 
-
-
   if (isLoading) {
     return (
       <div className="mx-auto max-w-4xl p-8 text-center text-sm text-muted-foreground">
@@ -172,9 +170,9 @@ export default function CheckoutClientPage() {
               </div>
             </div>
 
-            {/* <Button onClick={()=>stkPush()} className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
+            <Button onClick={()=>stkPush(subtotal)} className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
 Pay Via Mpesa
-            </Button> */}
+            </Button>
           </div>
         </div>
       </div>

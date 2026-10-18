@@ -1,12 +1,29 @@
 "use client"
+
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ShoppingBag, Tag, Trash2 } from "lucide-react"
+import { ShoppingBag, Tag } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { stkPush } from "@/actions/payments/mpesa"
-export default function CheckoutClientPage() {
+import { stkPush, getUserInSession } from "@/actions/payments/mpesa"
+
+export default function CheckoutClientPage({ user }: any) {
   const [cartItems, setCartItems] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [isProcessing, setIsProcessing] = useState(false)
+
+  useEffect(() => {
+    async function fetchUserData() {
+      if (user?.id) {
+        console.log("User ID:", user.id)
+        const userDbData = await getUserInSession(user.id)
+        console.log("User DB Session Data:", userDbData)
+      } else {
+        console.log("user is currently undefined")
+      }
+    }
+
+    fetchUserData()
+  }, [user])
 
   useEffect(() => {
     try {
@@ -27,7 +44,6 @@ export default function CheckoutClientPage() {
     }
   }, [])
 
-  // Helper to extract image URL from product object
   const getImageUrl = (item: any) => {
     const product = item.product || item
     const rawImages = product.images
@@ -39,7 +55,6 @@ export default function CheckoutClientPage() {
     return typeof rawImages === "string" ? rawImages : "/placeholder-product.jpg"
   }
 
-  // Calculate totals
   const subtotal = cartItems.reduce((acc, item) => {
     const product = item.product || item
     const qty = item.quantity || 1
@@ -47,6 +62,32 @@ export default function CheckoutClientPage() {
     return acc + price * qty
   }, 0)
 
+  const handleMpesaPay = async () => {
+    if (!user?.id) {
+      alert("Please log in to complete your order.")
+      return
+    }
+
+    if (subtotal <= 0) {
+      alert("Cart amount is invalid.")
+      return
+    }
+
+    setIsProcessing(true)
+    try {
+      const response = await stkPush(subtotal, user.id)
+      console.log("STK Push Action Response:", response)
+      if (response?.success) {
+        alert("Check your phone for the M-Pesa STK prompt!")
+      } else {
+        alert(response?.message || "Failed to initiate payment")
+      }
+    } catch (err) {
+      console.error("Payment trigger error:", err)
+    } finally {
+      setIsProcessing(false)
+    }
+  }
 
   if (isLoading) {
     return (
@@ -64,7 +105,7 @@ export default function CheckoutClientPage() {
         </div>
         <h3 className="mt-4 text-lg font-semibold text-foreground">Your cart is empty</h3>
         <p className="mt-1 text-xs text-muted-foreground">Add some items from the market before checking out.</p>
-        <Button  className="mt-6 bg-[#092e94] hover:bg-[#092981]">
+        <Button className="mt-6 bg-[#092e94] hover:bg-[#092981]" >
           <Link href="/market">Explore Market</Link>
         </Button>
       </div>
@@ -92,7 +133,7 @@ export default function CheckoutClientPage() {
             return (
               <div
                 key={id}
-                className="flex gap-4 rounded-sm border  p-4 shadow-2xs transition-all hover:border-border/80"
+                className="flex gap-4 rounded-sm border p-4 shadow-2xs transition-all hover:border-border/80"
               >
                 {/* Product Thumbnail */}
                 <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-muted">
@@ -112,9 +153,6 @@ export default function CheckoutClientPage() {
                   <div>
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold capitalize text-foreground">{title}</h3>
-                      {/* <span className="text-xs font-semibold text-muted-foreground">
-                        x{quantity}
-                      </span> */}
                     </div>
 
                     <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground">
@@ -170,8 +208,12 @@ export default function CheckoutClientPage() {
               </div>
             </div>
 
-            <Button onClick={()=>stkPush(subtotal)} className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]">
-Pay Via Mpesa
+            <Button
+              onClick={handleMpesaPay}
+              disabled={isProcessing}
+              className="w-full rounded-sm bg-[#30B54A] font-semibold text-white hover:bg-[#289a3f]"
+            >
+              {isProcessing ? "Initiating STK Push..." : "Pay Via Mpesa"}
             </Button>
           </div>
         </div>

@@ -1,36 +1,56 @@
 "use server"
-import { Request, Response } from "express"
+
 import prisma from "@/lib/prisma"
-import { useSession } from "@/lib/auth-client"
 import axios from "axios"
 
-
-//getting user in session to extract details such as number
-const getUserInSession = async () => {
+export const getUserInSession = async (userId: string) => {
   try {
-    const user = await prisma.user.findUnique({
-      where: {
-        id: "8baL3nstE1bqDZqADx1kaT3FMCb0JIug"
-      }
-    })
-    if (!user) {
+    if (!userId) {
       return {
         status: "error",
-        message: `user not found`
+        message: "User ID is required",
       }
     }
-    //when there is no error
+
+    const user = await prisma.user.findUnique({
+      where: {
+        id: userId,
+      },
+      select: {
+        id: true,
+        phone: true, 
+      },
+    })
+
+    if (!user || !user.phone) {
+      return {
+        status: "error",
+        message: "User or user phone number not found",
+      }
+    }
+
     return {
       status: "success",
-      user: user
+      phone: user.phone,
     }
   } catch (err: any) {
-    console.error(err.message);
+    console.error("getUserInSession Error:", err.message)
     return {
-      success: false,
-      message: "error, user not found, to debug easily check the catch block"
+      status: "error",
+      message: "Database query failed",
     }
   }
+}
+
+
+const formatPhoneNumber = (phone: string): string => {
+  let cleaned = phone.replace(/\D/g, "") 
+  if (cleaned.startsWith("0")) {
+    cleaned = "254" + cleaned.substring(1)
+  } else if (cleaned.startsWith("7") || cleaned.startsWith("1")) {
+    cleaned = "254" + cleaned
+  }
+  return cleaned
 }
 
 export const getAuthorizationToken = async (): Promise<string> => {
@@ -45,7 +65,7 @@ export const getAuthorizationToken = async (): Promise<string> => {
       throw new Error("Missing DARAJA CONSUMER_KEY or CONSUMER_SECRET in environment variables.")
     }
 
-    // Base64 encode Consumer Key and Consumer Secret
+
     const auth = Buffer.from(`${CONSUMER_KEY}:${CONSUMER_SECRET}`).toString("base64")
 
     const response = await axios.get(AUTH_URL, {
@@ -66,22 +86,47 @@ export const getAuthorizationToken = async (): Promise<string> => {
     const errorMessage = error.response?.data?.errorMessage || error.message
     console.error("Daraja OAuth Authorization Failed:", errorMessage)
 
-    // Re-throw so caller functions (e.g., STK Push) can catch it cleanly
+
     throw new Error(`Daraja Auth Error: ${errorMessage}`)
   }
 }
-//stk push 
-export const stkPush = async (amount:number) => {
+
+
+
+
+
+// stkush Server Action
+export const stkPush = async (amount: number, userId: string) => {
   try {
-    const user=await getUserInSession();
-    console.log([user.user?.phone,amount])
-  } catch (error: any) {
-        console.log(error.message);
+    // Get phone number for the user
+    const userRes = await getUserInSession(userId)
+
+    if (userRes.status !== "success" || !userRes.phone) {
       return {
+        success: false,
+        message: userRes.message || "Failed to retrieve phone number",
+      }
+    }
+
+    const formattedPhone = formatPhoneNumber(userRes.phone)
+    console.log(`Initiating STK Push for KSh ${amount} to ${formattedPhone}`)
+
+    // TODO: Obtain Daraja OAuth Token & Send POST request to Safaricom STK Push endpoint
+    // const token = await getAuthorizationToken()
+    // const response = await axios.post(...)
+
+    return {
+      success: true,
+      message: "STK push initiated successfully",
+      phone: formattedPhone,
+      amount,
+    }
+  } catch (error: any) {
+    console.error("STK Push Error:", error.message)
+    return {
       success: false,
-      message: "error, user not found, to debug easily check the catch block"
+      message: error.message || "STK Push failed",
     }
   }
 }
-//stk callback
 

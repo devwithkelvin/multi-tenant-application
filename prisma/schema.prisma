@@ -185,6 +185,7 @@ model Transaction {
   orderId            String?
   order              Order?        @relation(fields: [orderId], references: [id])
 
+
   amount             Float
   currency           String        @default("KES")
   paymentMethod      String        @default("M-Pesa STK Push")

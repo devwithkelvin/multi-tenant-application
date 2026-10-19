@@ -25,7 +25,7 @@ export default function CartClientPage() {
     return <EmptyCartClientPage />
   }
 
-  const deliveryFee = 250
+  const deliveryFee = 1 //will edit this before going live
   const grandTotal = (subtotal || 0) + deliveryFee
 
   return (

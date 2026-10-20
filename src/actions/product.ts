@@ -24,11 +24,10 @@ interface CreateProductInput {
   sellerId?: string
 }
 
-//GLOBAL VARS
+//GLOBAL VARS (i will change them later)
 const MARKETPLACE_PRODUCTS_KEY = "marketplace:products"
 let static_seller_id = "16ec3ca6-0127-466f-82a8-3a1668cb23e2";
 
-//....FETCHING STATS FOR SHOP PERFORMANCE
 export async function getShopStats() {
   try {
     const response = await prisma.product.findMany({
@@ -54,9 +53,6 @@ export async function getShopStats() {
     }
   }
 }
-//end
-
-
 // Listing a product
 export async function createProductAction(data: CreateProductInput) {
   try {

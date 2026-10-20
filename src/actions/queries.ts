@@ -92,35 +92,47 @@ export async function GetIndividualProduct(productId: string) {
 }
 
 //getting orders for clients after they have paid using mpesa
-export async function GetOrdersByClient(userId: any) {
+export async function GetOrdersByClient({ userId }: { userId: string }) {
   try {
     if (!userId) {
       return {
         success: false,
         status: 401,
-        message: "unauthorized. Get authorized to view orders."
+        message: "Unauthorized. Get authorized to view orders.",
+        orders: [],
       }
     }
+
     const orders = await prisma.order.findMany({
       where: {
-        buyerId: userId
+        buyerId: userId,
+      },
+      include: {
+        items: {
+          include: {
+            product: true, // Includes product title, image, etc.
+            seller: true,  // Includes seller details
+          },
+        },
+        transactions: true, // Includes M-Pesa receipt and status
+      },
+      orderBy: {
+        createdAt: "desc", // Latest orders first
       },
     })
-    if (!orders || orders.length == 0) {
-      return {
-        success: true,
-        status: 200,//though the orders.length is 0
-      }
-    }
+
     return {
       success: true,
-      orders: orders,
+      orders: orders || [],
       status: 200,
     }
   } catch (err: any) {
+    console.error("GetOrdersByClient Error:", err.message)
     return {
       success: false,
-      error: "500 error " + err.message
+      status: 500,
+      message: "Internal server error: " + err.message,
+      orders: [],
     }
   }
 }

@@ -166,9 +166,9 @@ export default function ProductIdPage({ productId }: ProductIdPageProps) {
                 </span>
               </div>
               <span className="text-gray-300 dark:text-gray-700">•</span>
-              <span className="text-sm dark:text-gray-200 text-gray-500">
+              {/* <span className="text-sm dark:text-gray-200 text-gray-500">
                 {reviewCount} reviews
-              </span>
+              </span> */}
             </div>
             <Separator></Separator>
 
@@ -194,15 +194,14 @@ export default function ProductIdPage({ productId }: ProductIdPageProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
               <Button
                 onClick={handleAddToCart}
-                className="w-full bg-[#0E7B24] hover:bg-[#28993e] text-white font-semibold py-6 rounded-xs flex items-center justify-center gap-2 shadow-sm shadow-[#30B54A]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 rounded-sm flex items-center justify-center gap-2 shadow-sm shadow-[#30B54A]/20 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <ShoppingCart className="w-5 h-5" />
                 <span>Add to Cart</span>
               </Button>
        <Button
   variant="outline"
-  disabled={!isAvailable}
-  className="w-full font-semibold py-6 px-4 rounded-xs transition-all disabled:opacity-100"
+  className="w-full font-semibold py-64px-4 rounded-sm  transition-all"
 >
   <MessageCircleIcon className="w-4 h-4 mr-2" />
   Message Seller

@@ -15,12 +15,10 @@ import { ArrowLeft, ShieldCheck } from "lucide-react"
 export default function CartClientPage() {
   const { cart, removeFromCart, updateQuantity, clearCart, subtotal, totalItems } = useCart()
 
-  // ✅ FIX 1: All Hooks (useEffect) placed at the top BEFORE any conditional early returns
   useEffect(() => {
     console.log("Current Cart:", cart)
   }, [cart])
 
-  // ✅ Early return happens AFTER all hooks are called safely
   if (!cart || cart.length === 0) {
     return <EmptyCartClientPage />
   }
@@ -29,30 +27,20 @@ export default function CartClientPage() {
   const grandTotal = (subtotal || 0) + deliveryFee
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:border-gray-800 pb-5">
+    <div className="pb-15 mx-auto">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 dark:border-gray-800">
         <div>
           <h3 className="text-xl dark:text-gray-100 font-bold text-gray-800 lg:text-2xl">
             Welcome to your shopping cart 🛒
           </h3>
-          <p className="text-sm dark:text-gray-400 text-gray-500 mt-1">
+          <p className="text-sm dark:text-gray-400 text-gray-500 mb-4 mt-1">
             Manage all your cart items in one place ({totalItems} {totalItems === 1 ? "item" : "items"})
           </p>
         </div>
-
-        <div className="flex items-center gap-3">
-          <Link href="/">
-            <Button variant="default" size="sm" className="gap-2 dark:text-white bg-green-600 py-6 px-6 rounded-xs">
-              <ArrowLeft className="w-4 h-4" />
-              Continue Shopping
-            </Button>
-          </Link>
-          <ClearCartModal onClearCart={clearCart} />
-        </div>
       </div>
-      <Separator />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <div className="grid mt-4 grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 space-y-4">
           {cart.map((item: any, index: number) => {
             const product = item.product || item
@@ -154,7 +142,7 @@ export default function CartClientPage() {
               </span>
             </div>
             <Link href="/cart/checkout">
-              <Button className="w-full cursor-pointer bg-[#30B54A] hover:bg-[#28993e] text-white font-semibold py-6 rounded-xs shadow-sm shadow-[#30B54A]/20 transition-all text-base mt-2">
+              <Button className="w-full cursor-pointer bg-[#30B54A] hover:bg-[#28993e] text-white font-semibold py-4 rounded-sm transition-all  mt-2">
                 Proceed to Checkout
               </Button>
             </Link>
@@ -166,6 +154,11 @@ export default function CartClientPage() {
           </div>
         </div>
       </div>
+      {/* this should be taken to the bottom */}
+     <div className="mt-4">
+        <ClearCartModal onClearCart={clearCart} />
+</div>
+      {/*bottom */}
     </div>
   )
 }

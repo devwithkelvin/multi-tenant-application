@@ -44,7 +44,7 @@ export default function ClearCartModal({ onClearCart, trigger }: ClearCartModalP
       {trigger ? (
         <DialogTrigger>{trigger}</DialogTrigger>
       ) : (
-        <DialogTrigger className="inline-flex items-center justify-center text-sm font-medium border border-gray-200 dark:border-gray-800 text-red-500 hover:text-red-600 rounded-xs px-6 py-2.5 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer">
+        <DialogTrigger className="inline-flex w-full items-center justify-center text-sm font-medium  rounded-sm bg-red-500 text-white px-6 py-2.5  transition-colors cursor-pointer">
           Clear Cart
         </DialogTrigger>
       )}

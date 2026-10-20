@@ -4,6 +4,7 @@ import ProductCard from "@/components/cards/buyers/productCard"
 import SearchBar from "@/components/globals/searchBars/searchComponent"
 import { CategoriesFetcher } from "@/actions/helpers/categoriesFetcher"
 import CategorySelectionMenu from "@/components/globals/categories/categories"
+import CategoryCombobox from "@/components/globals/categories/combobox"
 import { GetAllProducts } from "@/actions/queries"
 import { useEffect, useState } from "react"
 
@@ -51,7 +52,8 @@ export default function MarketPage({ name }: { name: any }) {
       {/* <SearchBar /> */}
 
       <div className="my-4">
-        <CategorySelectionMenu categories={categories} />
+        {/* <CategorySelectionMenu categories={categories} /> */}
+   <CategoryCombobox categories={categories} ></CategoryCombobox>
       </div>
 
       <div className="mt-6">

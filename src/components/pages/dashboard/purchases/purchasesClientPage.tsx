@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect } from "react"
-
+import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
 interface OrderItem {
   id: string
   quantity: number
@@ -47,8 +48,15 @@ export default function PurchasesClientPage({
   }
 
   return (
-    <div className="space-y-6 p-4 max-w-4xl mx-auto">
-      <h2 className="text-2xl font-bold tracking-tight">Your Orders</h2>
+    <div className="p-2">
+        <div className="md:flex items-center justify-between">
+      <h2 className="text-2xl font-semibold">Your Purchases</h2>
+      <p className="text-sm mb-2 dark:text-gray-300 text-gray-500">View all your orders made in the market</p>
+      <Button className="md:w-auto text-white cursor-pointer hover:bg-green-700 w-full md:py-6 bg-green-600 py-3 rounded-sm  mb-4">
+        Make new Purchase
+        <ArrowRight></ArrowRight>
+        </Button>
+        </div>
 
       <div className="grid gap-4">
         {orderedProducts.map((order) => (

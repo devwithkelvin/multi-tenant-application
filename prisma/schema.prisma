@@ -114,9 +114,7 @@ model ProductImage {
   @@index([productId])
 }
 
-// ==========================================
-// ORDERS & TRANSACTION HISTORY MODELS
-// ==========================================
+
 
 enum OrderStatus {
   PENDING
@@ -199,9 +197,6 @@ model Transaction {
   @@index([orderId])
 }
 
-// ==========================================
-// REVIEWS & RATINGS MODEL
-// ==========================================
 
 model Review {
   id        String   @id @default(cuid())

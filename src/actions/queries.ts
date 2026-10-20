@@ -136,3 +136,52 @@ export async function GetOrdersByClient({ userId }: { userId: string }) {
     }
   }
 }
+
+//to get all transaction made by a client
+export async function getAllTransactions({ userId }: { userId: string }) {
+  try {
+    if (!userId) {
+      return {
+        success: false,
+        status: 401,
+        message: "Unauthorized. Please log in to view transactions.",
+        transactions: [],
+      }
+    }
+
+    const transactions = await prisma.transaction.findMany({
+      where: {
+        userId: userId,
+      },
+      include: {
+        order: {
+          include: {
+            items: {
+              include: {
+                product: true,
+                seller: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        createdAt: "desc", // Newest transactions first
+      },
+    })
+
+    return {
+      success: true,
+      status: 200,
+      transactions: transactions || [],
+    }
+  } catch (err: any) {
+    console.error("getAllTransactions Error:", err.message)
+    return {
+      success: false,
+      status: 500,
+      message: "Internal server error: " + err.message,
+      transactions: [],
+    }
+  }
+}

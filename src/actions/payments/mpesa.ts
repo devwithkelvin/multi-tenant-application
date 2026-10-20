@@ -100,7 +100,7 @@ export const stkPush = async (amount: number, userId: string, customPhone?: stri
       process.env.DARAJA_STK_PUSH_URL ||
       "https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest"
     const CALLBACK_URL =
-      process.env.DARAJA_CALLBACK_URL || "https://your-domain.com/api/payments/callback"
+      process.env.DARAJA_CALLBACK_URL 
 
     if (!PASSKEY) {
       throw new Error("APPLICATION_PASSKEY missing in environment variables.")

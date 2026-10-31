@@ -288,9 +288,9 @@ export default function InventoryTable({ allItems }: InventoryTableProps) {
   return (
     <div className="w-full space-y-4">
       {/* Search Header */}
-      <div className="flex flex-col sm:flex-row items-center gap-2">
+      <div className="flex flex-col p-2 md:p-6 sm:flex-row items-center gap-2">
         <div className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-zinc-500 dark:text-zinc-400" />
+          <Search className="absolute left-2.5  top-2.5 h-4 w-4 text-zinc-500 dark:text-zinc-400" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -325,7 +325,7 @@ export default function InventoryTable({ allItems }: InventoryTableProps) {
       ) : (
         <div className="w-full">
           {/* MOBILE VIEW: Cards */}
-          <div className="grid grid-cols-1 gap-3 md:hidden">
+          <div className="grid grid-cols-1 gap-3 p-2 md:hidden">
             {filteredProducts.map((item) => (
               <Link key={item.id} href={`/inventory/${item.id}`} className="block">
                 <div className="flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
@@ -381,7 +381,7 @@ export default function InventoryTable({ allItems }: InventoryTableProps) {
           </div>
 
           {/* DESKTOP VIEW: Table */}
-          <div className="hidden w-full overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 md:block">
+          <div className="hidden w-full p-2 overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-800 md:block">
             <table className="w-full text-left text-sm text-zinc-600 dark:text-zinc-300">
               <thead className="bg-zinc-50 text-xs uppercase text-zinc-500 dark:bg-zinc-900/80 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
                 <tr>

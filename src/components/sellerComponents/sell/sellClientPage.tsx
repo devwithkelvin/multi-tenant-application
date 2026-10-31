@@ -71,7 +71,7 @@ export default function SellClientPage() {
             View all metrics about your shop in a centralized dashboard.
           </p>
         </div>
-        <Button className="bg-[#092e94] hover:bg-[#092981] text-white font-semibold gap-2 py-5 px-5 rounded-xs shadow-xs">
+        <Button className="bg-[#092e94] hover:bg-[#092981] text-white font-semibold gap-2 py-5 px-5 cursor-pointer rounded-sm">
           <Plus className="w-5 h-5" />
           Post New Item
         </Button>

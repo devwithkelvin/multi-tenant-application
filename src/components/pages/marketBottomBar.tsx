@@ -27,11 +27,11 @@ const navItems: NavItem[] = [
     url: "/cart",
     icon: <ShoppingCart className="h-5 w-5" />,
   },
-  {
-    title: "Purchases",
-    url: "/purchases",
-    icon: <ShoppingBag className="h-5 w-5" />,
-  },
+  // {
+  //   title: "Purchases",
+  //   url: "/purchases",
+  //   icon: <ShoppingBag className="h-5 w-5" />,
+  // },
   {
     title: "Transactions",
     url: "/transactions",

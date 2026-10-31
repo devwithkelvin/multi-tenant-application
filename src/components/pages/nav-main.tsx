@@ -51,8 +51,9 @@ export function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
-      <SidebarMenu>
+      <SidebarGroupLabel className="mb-2">Platform</SidebarGroupLabel>
+      {/* Added space-y-1.5 for even vertical gaps between menu items */}
+      <SidebarMenu className="space-y-1.5">
         {items.map((item) => {
           const hasSubItems = !!item.items && item.items.length > 0
           const isCartItem =
@@ -85,7 +86,8 @@ export function NavMain({
                   <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
                 </CollapsibleTrigger>
                 <CollapsibleContent>
-                  <SidebarMenuSub>
+                  {/* Added space-y-1 for clean gaps inside sub-menus */}
+                  <SidebarMenuSub className="space-y-1 my-1">
                     {item.items!.map((subItem) => {
                       const subActive = isUrlActive(subItem.url)
                       return (

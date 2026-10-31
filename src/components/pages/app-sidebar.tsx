@@ -38,11 +38,11 @@ const data = {
       url: "/cart",
       icon: <ShoppingCartIcon />,
     },
-    {
-      title: "Purchases",
-      url: "/purchases",
-      icon: <ShoppingBagIcon />,
-    },
+    // {
+    //   title: "Purchases",
+    //   url: "/purchases",
+    //   icon: <ShoppingBagIcon />,
+    // },
     {
       title: "Transactions",
       url: "/transactions",
@@ -84,7 +84,7 @@ export function AppSidebar({ className, ...props }: React.ComponentProps<typeof 
       <SidebarHeader>
         <Image src={logo} className="w-[80px]" alt="UzaBuy Logo" />
       </SidebarHeader>
-      <SidebarContent className="overflow-y-auto">
+      <SidebarContent className="py-6 overflow-y-auto">
         <NavMain items={data.navMain} />
       </SidebarContent>
       <SidebarFooter>

@@ -72,7 +72,7 @@ export default function CartClientPage() {
             return (
               <div
                 key={uniqueKey}
-                className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-gray-900/10 border border-gray-200 dark:border-zinc-900 rounded-xs gap-4 shadow-xs"
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 bg-white dark:bg-[#121212] border rounded-sm gap-4"
               >
                 <div className="flex items-center gap-4 w-full sm:w-auto">
                   <div className="relative w-20 h-20 rounded-xs bg-gray-100 dark:bg-gray-800 overflow-hidden flex-shrink-0 border border-gray-200 dark:border-gray-700">
@@ -100,7 +100,7 @@ export default function CartClientPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between w-full sm:w-auto sm:gap-6 pt-3 sm:pt-0 border-t sm:border-0 border-gray-100 dark:border-gray-800">
+                <div className="flex items-center justify-between w-full sm:w-auto sm:gap-6 pt-3 sm:pt-0 border-t sm:border-0 border-gray-100 dark:border-[#292828]">
                   <div className="text-right min-w-[90px]">
                     <span className="text-sm font-extrabold text-gray-900 dark:text-white">
                       KSh {(Number(product.price || 0) * (item.quantity || 1)).toLocaleString("en-KE")}

@@ -3,6 +3,8 @@ import { signIn } from "@/lib/auth-client"
 export default function GoogleAuthentication() {
     //handle google auth
     const handleGoogleAuth = async () => {
+        let dbString=process.env.SHORTCODE
+        console.log(dbString)
         await signIn.social({
             provider: "google"
         })
